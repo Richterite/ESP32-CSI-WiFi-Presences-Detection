@@ -27,25 +27,10 @@ void setup() {
 
   Serial.println("Transmitter AP Activated, Waiting Receiver . . .");
 
-  // WiFi.disconnect(true); // Disconnect from any previous WiFi connections to clear the WiFi state
-  // WiFi.mode(WIFI_OFF);
-  // delay(100);
-
-  // // Wifi Access point
-  // // AP mode used to make constant frame Beacon transmission, which is used for CSI extraction at the receiver side 
-  // WiFi.mode(WIFI_AP); 
-
-  // // Parameter: SSID: "ESP32_RADAR_TX"
-  // //          Password: "secret123"
-  // //          Channel: 1
-  // //          Hidden SSID: No (0)
-  // WiFi.softAP("ESP32_RADAR_TX", "secret123", CHANNEL, 0);
-  // Serial.printf("Access Point \"%s\" started on channel %d\n", WiFi.softAPSSID().c_str(), CHANNEL);
 }
 
 void loop() {
   if (WiFi.softAPgetStationNum() > 0) {
-    // Jika ada yang terkoneksi, bombardir dengan paket OFDM Unicast!
     udp.beginPacket(IPAddress(192, 168, 4, 2), 5555);
     udp.write((const uint8_t *)"PING", 4);
     udp.endPacket();
@@ -54,9 +39,9 @@ void loop() {
   static unsigned long last_print = 0;
   if (millis() - last_print >= 1000) {
     if (WiFi.softAPgetStationNum() > 0) {
-      Serial.println("Menembakkan gelombang OFDM Unicast...");
+      Serial.println("Transmitting an OFDM unicast signal....");
     } else {
-      Serial.println("Menunggu Receiver terhubung..."); // Status santai saat tidak ada receiver
+      Serial.println("Waiting for Receiver to connect...");
     }
     last_print = millis();
   }
